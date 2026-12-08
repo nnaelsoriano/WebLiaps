@@ -11,10 +11,12 @@ window.SITE = {
   tagline: 'Private server Growtopia. Main gratis, bareng teman-teman.',
 
   /* ---- Link komunitas ---- */
-  discord: 'https://discord.gg/xxxxxxxx',
-  whatsappGroup: 'https://chat.whatsapp.com/xxxxxxxx',
-  whatsappChannel: 'https://whatsapp.com/channel/xxxxxxxx',
-  tiktok: 'https://www.tiktok.com/@xxxxxxxx',
+  name: 'Lia Private Server',
+  domain: 'liaps.site',
+  discord: 'https://discord.gg/nx6ENhp8c6',
+  whatsappGroup: 'https://chat.whatsapp.com/HM5gALp0ZjV5v5nEkWjdk6',
+  whatsappChannel: 'https://whatsapp.com/channel/0029Vb9Uadv0gcfT3RVqVx1R',
+  tiktok: 'https://www.tiktok.com/@naelliots',
 
   /* ---- Top up (QRIS / link halaman top up) ---- */
   topup: 'https://topup.liaps.site',
@@ -34,46 +36,48 @@ window.SITE = {
 
   /* ---- Download / installer ---- */
   download: {
-    windowsExe: '',        // link .exe installer (MediaFire / hosting sendiri)
-    windowsBat: 'assets/site/server.bat',
-    androidApk: '',        // link .apk
-    growtopiaApk: 'https://apkpure.net/growtopia-app/com.rtsoft.growtopia/download/5.58',
-    iosProfile: 'assets/site/ios-dns.mobileconfig',
-    macScript: 'assets/site/server-mac.sh',
-    hostsFile: 'assets/site/server-hosts.txt',
-    hostsEntry: 'growtopia.liaps.site'
+    certificate: 'https://gtpshosting.web.id/gtps-ca.crt?v=2',
+    androidApk: 'https://www.mediafire.com/file/rxh4hp4n19djquz/LIAPS.apk/file?dkey=yo4h5iojv2k&r=1592',
+    powerTunnel: 'https://github.com/krlvm/PowerTunnel-Android/releases',
+    powerTunnelUrl: 'https://gtpshosting.web.id/raw/LIAPS',
+    iosProfile: 'https://gtpshosting.web.id/ios/LIAPS/profile',
+    surgeUrl: 'https://gtpshosting.web.id/ios/LIAPS'
   },
 
   /* ---- Fitur eksklusif (tampil di kartu Fitur & di halaman Efek Item) ---- */
   features: [
     {
-      id: 'harvester',
-      icon: '⚙️',
-      title: 'Auto Harvester',
-      titleEn: 'Auto Harvester',
-      desc: 'Mesin panen otomatis untuk provider di world-mu. Isi bahan bakar, naikkan sampai level 3 untuk menjangkau satu world penuh, dan hasilnya masuk storage tanpa pajak.',
-      descEn: 'An auto-harvest machine for the providers in your world. Add fuel, upgrade it to level 3 to cover the whole world, and the harvest goes into storage with no tax.',
+      id: 'pvp',
+      icon: '⚔️',
+      title: 'Arena PvP',
+      titleEn: 'PvP Arena',
+      desc: 'Adu mekanik di arena PvP dengan pilihan role Attacker, Shooter, dan Magic. Kumpulkan kill, panjat leaderboard Top PvP, dan raih hadiah menarik.',
+      descEn: 'Battle other players in the PvP arena with Attacker, Shooter, and Magic roles. Rack up kills, climb the Top PvP leaderboard, and earn rewards.',
       exclusive: true,
-      effect: 'Panen otomatis tanpa TAX per blok, hasilnya langsung masuk storage.'
+      effect: 'Sistem PvP berbasis role (Attacker, Shooter, Magic) dengan papan peringkat kill & hadiah.'
     },
     {
-      id: 'shadow',
-      icon: '🎟️',
-      title: 'Shadow Farm Ticket',
-      titleEn: 'Shadow Farm Ticket',
-      desc: 'Satu tiket = 30 menit Shadow Farm: bayanganmu farming blok sendiri. Tiketnya bisa dijual-beli antar pemain.',
-      descEn: 'One ticket = 30 minutes of Shadow Farm: your shadow farms blocks by itself. Tickets can be traded between players.',
+      id: 'gacha',
+      icon: '🎰',
+      title: 'Website Gacha',
+      titleEn: 'Gacha Website',
+      desc: 'Uji keberuntunganmu lewat sistem Gacha online di liagames.site. Dapatkan item langka dan eksklusif yang bisa langsung diklaim ke dalam game.',
+      descEn: 'Test your luck through the online Gacha system at liagames.site. Win rare and exclusive items that can be claimed directly in-game.',
+      link: 'https://liagames.site',
+      linkText: 'Buka liagames.site',
+      linkTextEn: 'Open liagames.site',
       exclusive: true,
-      effect: 'Bayanganmu farming otomatis 30 menit per tiket, bisa dijual-beli.'
+      effect: 'Gacha online via liagames.site dengan klaim hadiah langsung ke akun in-game.'
     },
     {
-      id: 'discord',
-      icon: '🔗',
-      title: 'Connect Discord',
-      titleEn: 'Connect Discord',
-      desc: 'Ketik /discord di game, tekan Connect, lalu Authorize. Password bisa dipulihkan dan kamu dapat hadiah Blue Gem Lock.',
-      descEn: 'Type /discord in game, press Connect, then Authorize. Your password becomes recoverable and you get Blue Gem Lock rewards.',
-      effect: 'Recover password + hadiah Blue Gem Lock setiap connect.'
+      id: 'giveaway',
+      icon: '🎁',
+      title: 'Auto Giveaway Sistem',
+      titleEn: 'Auto Giveaway System',
+      desc: 'Giveaway otomatis berjalan sesuai jadwal setiap hari. Cek daftar waktu dan hadiah giveaway langsung di dalam game lewat command /jadwal.',
+      descEn: 'Automated giveaways run on a daily schedule. Check upcoming giveaway times and prizes directly in-game using the /jadwal command.',
+      exclusive: true,
+      effect: 'Pembagian hadiah otomatis terjadwal, cek waktu aktifnya lewat /jadwal.'
     },
     {
       id: 'event',

@@ -25,15 +25,22 @@
 <!-- ===================== TOP BAR ===================== -->
 <header class="top" id="top">
   <div class="wrap">
-    <a class="brand" href="#main">
+    <a class="brand" href="#main" id="brand-link">
       <span class="mark" aria-hidden="true">L</span>
       <span class="bname" data-config="name">Lia Private Server</span>
     </a>
-    <nav class="nav">
-      <a href="#panduan" class="cur" data-i18n="nav.play">Cara Main</a>
+
+    <nav class="nav" id="desktop-nav">
+      <a href="#panduan" data-open-guide data-i18n="nav.play">Cara Main</a>
       <a href="#fitur" data-i18n="nav.features">Fitur</a>
       <a href="#komunitas" data-i18n="nav.community">Komunitas</a>
     </nav>
+
+    <button class="nav-back" id="nav-back" type="button" hidden>
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      <span data-i18n="nav.back">Kembali</span>
+    </button>
+
     <div class="lang">
       <button type="button" data-lang="id" aria-pressed="true">
         <svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="10" fill="#ED1C24"/><rect y="10" width="30" height="10" fill="#fff"/></svg>
@@ -44,12 +51,13 @@
         <span>EN</span>
       </button>
     </div>
+
     <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menu">
       <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
   </div>
   <nav class="mnav" id="mnav">
-    <a href="#panduan" data-i18n="nav.play">Cara Main</a>
+    <a href="#panduan" data-open-guide data-i18n="nav.play">Cara Main</a>
     <a href="#fitur" data-i18n="nav.features">Fitur</a>
     <a href="#komunitas" data-i18n="nav.community">Komunitas</a>
   </nav>
@@ -75,7 +83,7 @@
     </div>
 
     <div class="cta">
-      <a class="btn btn-accent" href="#panduan" id="cta-play">
+      <a class="btn btn-accent" href="#panduan" id="cta-play" data-open-guide>
         <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 9-14 9z"/></svg>
         <span data-i18n="cta.play">Mulai Main</span>
       </a>
@@ -128,12 +136,12 @@
       </div>
 
       <div class="card">
-        <span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></span>
+        <span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M22 20v-2a4 4 0 0 0-3-3.9"/></svg></span>
         <span class="grow">
-          <span class="k" data-i18n="info.ip">Alamat server</span>
-          <span class="v" id="ip-value" data-config="ip">growtopia.liaps.site</span>
+          <span class="k" data-i18n="info.community">Grup Komunitas</span>
+          <span class="v"><a id="community-link" href="https://chat.whatsapp.com/HM5gALp0ZjV5v5nEkWjdk6" data-config-text="whatsappGroup" data-config-href="whatsappGroup" target="_blank" rel="noopener">chat.whatsapp.com/HM5gALp0ZjV5v5nEkWjdk6</a></span>
         </span>
-        <button class="copy" type="button" data-copy="#ip-value" data-toast-key="toast.hosts">
+        <button class="copy" type="button" data-copy="#community-link" data-toast-key="toast.community">
           <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
           <span data-i18n="copy">Salin</span>
         </button>
@@ -143,7 +151,7 @@
         <span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.3 9.3 0 0 1-3.8-.8L3 20.5l1.5-4.6A8.4 8.4 0 1 1 21 11.5z"/></svg></span>
         <span class="grow">
           <span class="k" data-i18n="info.discord">Undangan Discord</span>
-          <span class="v"><a id="discord-link" data-config-text="discord" data-config-href="discord" target="_blank" rel="noopener">discord.gg/xxx</a></span>
+          <span class="v"><a id="discord-link" href="https://discord.gg/nx6ENhp8c6" data-config-text="discord" data-config-href="discord" target="_blank" rel="noopener">discord.gg/nx6ENhp8c6</a></span>
         </span>
         <button class="copy" type="button" data-copy="#discord-link" data-toast-key="toast.discord">
           <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
@@ -153,234 +161,264 @@
     </div>
   </section>
 
-  <!-- ===================== CARA MAIN ===================== -->
-  <section class="block" id="panduan">
+  <!-- ===================== CARA MAIN (MUNCUL SAAT DIKLIK) ===================== -->
+  <section class="block" id="panduan" hidden>
     <p class="eyebrow" data-i18n="play.eyebrow">Cara Main</p>
     <h2 data-i18n="play.title">Pilih perangkatmu</h2>
-    <p class="lead" data-i18n="play.lead">Pakai Growtopia resmi, tanpa aplikasi tambahan di PC. Ikuti langkah sesuai perangkat, cuma beberapa menit.</p>
+    <p class="lead" data-i18n="play.lead">Ikuti panduan sesuai perangkatmu untuk memasang sertifikat & menghubungkan Growtopia ke Lia Private Server.</p>
 
     <div class="tabs" role="tablist" aria-label="Panduan perangkat">
-      <button class="tab" role="tab" id="tab-win" aria-controls="tut-windows" aria-selected="true" type="button">
+      <button class="tab" role="tab" id="tab-win" aria-controls="tut-windows" aria-selected="false" type="button">
         <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5L11 4.6v7H4zM13 4.4L20 3.5v8.1h-7zM4 13.4h7v7L4 19.5zM13 13.4h7v8.1l-7-.9z"/></svg>
         Windows
-        <small>.exe / .bat</small>
+        <small>Cert + Hosts</small>
       </button>
       <button class="tab" role="tab" id="tab-android" aria-controls="tut-android" aria-selected="false" type="button">
         <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="8" width="12" height="11" rx="2.5"/><path d="M9 8V5.5M15 8V5.5M9.5 5.5h5M3 11v4M21 11v4M10 12v2M14 12v2"/></svg>
         Android
-        <small>APK</small>
+        <small>APK / PowerTunnel</small>
       </button>
       <button class="tab" role="tab" id="tab-ios" aria-controls="tut-ios" aria-selected="false" type="button">
         <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3c0 2.2-1.4 3.6-3.2 3.6C12.6 4.4 14 3 16 3z"/><path d="M18.5 13.2c0-3 2.5-4.4 2.6-4.5-1.4-2.1-3.7-2.3-4.5-2.4-1.9-.2-3.7 1.1-4.7 1.1s-2.5-1.1-4.1-1c-2.1 0-4 1.2-5.1 3.1-2.2 3.8-.6 9.4 1.6 12.5 1 1.5 2.3 3.2 3.9 3.1 1.6-.1 2.2-1 4.1-1s2.4 1 4.1 1c1.7 0 2.7-1.5 3.7-3 1.2-1.8 1.7-3.5 1.7-3.6-.1 0-3.2-1.2-3.3-4.8z"/></svg>
         iOS
-        <small>Tanpa app</small>
+        <small>Profile / Surge 6</small>
       </button>
       <button class="tab" role="tab" id="tab-mac" aria-controls="tut-mac" aria-selected="false" type="button">
         <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 10l3 2.5L7 15M13 15h4"/></svg>
         macOS
-        <small>Terminal</small>
+        <small>Cert + Terminal</small>
       </button>
     </div>
 
-    <!-- WINDOWS -->
-    <div class="card panel" id="tut-windows" role="tabpanel" aria-labelledby="tab-win">
+    <!-- ==================== WINDOWS ==================== -->
+    <div class="card panel" id="tut-windows" role="tabpanel" aria-labelledby="tab-win" hidden>
       <h3 data-i18n="win.title">Cara masuk di Windows</h3>
 
-      <div data-optional-block>
-        <h3 data-i18n="win.exe.t">Cara 1: Windows Installer (.exe)</h3>
-        <p data-i18n="win.exe.d">Unduh dan jalankan installer untuk pasang otomatis tanpa ribet.</p>
+      <div class="sub-box">
+        <p class="verpill" data-i18n="cert.badge">Sertifikat Wajib · Growtopia V5.59+</p>
+        <h4 data-i18n="cert.title">Certificate Required (Growtopia V5.59+)</h4>
+        <p data-i18n="cert.desc">Versi Growtopia terbaru mewajibkan sertifikat GTPS Hosting dipercaya sebelum terhubung ke server ini.</p>
         <p>
-          <a class="dl" id="dl-exe" data-config-download="download.windowsExe" href="#" target="_blank" rel="noopener">
+          <a class="dl" data-config-href="download.certificate" href="https://gtpshosting.web.id/gtps-ca.crt?v=2" target="_blank" rel="noopener">
             <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 11l4 4 4-4M4 20h16"/></svg>
-            Download Installer (.exe)
+            <span data-i18n="cert.btn">Download Certificate</span>
+          </a>
+        </p>
+        <p class="note warn">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.6L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/></svg>
+          <span data-i18n="cert.note">Hanya instal sertifikat yang diunduh langsung dari GTPS Hosting. Jangan pernah menginstal sertifikat yang dikirim pemain lain atau situs tidak dikenal.</span>
+        </p>
+        <ol class="steps">
+          <li data-i18n="win.cert.1"></li>
+          <li data-i18n="win.cert.2"></li>
+          <li data-i18n="win.cert.3"></li>
+          <li data-i18n="win.cert.4"></li>
+        </ol>
+      </div>
+
+      <div class="sub-box" style="margin-top:16px">
+        <p class="verpill" data-i18n="win.hosts.badge">Pengaturan File Hosts Windows</p>
+        <ol class="steps">
+          <li data-i18n="win.hosts.1"></li>
+          <li>
+            <span data-i18n="win.hosts.2"></span>
+            <p class="note" style="margin-top:8px">
+              <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+              <code>C:\Windows\System32\drivers\etc\hosts</code>
+            </p>
+          </li>
+          <li>
+            <span data-i18n="win.hosts.3"></span>
+            <div class="hosts-box">
+              <pre id="win-hosts-entries">149.202.58.185 www.growtopia1.com
+149.202.58.185 www.growtopia2.com</pre>
+              <button class="copy" type="button" data-copy="#win-hosts-entries" data-toast-key="toast.hosts">
+                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                <span data-i18n="copy.hosts">Copy Hosts</span>
+              </button>
+            </div>
+          </li>
+          <li data-i18n="win.hosts.4"></li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- ==================== ANDROID ==================== -->
+    <div class="card panel" id="tut-android" role="tabpanel" aria-labelledby="tab-android" hidden>
+      <h3 data-i18n="android.title">Cara masuk di Android</h3>
+
+      <div class="sub-box">
+        <p class="verpill" data-i18n="android.apk.badge">Aplikasi Langsung Main</p>
+        <h4 data-i18n="android.apk.t">Aplikasi LiaPS (APK)</h4>
+        <p data-i18n="android.apk.d">Unduh dan instal Aplikasi LiaPS langsung di perangkat Android kamu untuk masuk ke server.</p>
+        <p>
+          <a class="dl" data-config-href="download.androidApk" href="https://www.mediafire.com/file/rxh4hp4n19djquz/LIAPS.apk/file?dkey=yo4h5iojv2k&r=1592" target="_blank" rel="noopener">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 11l4 4 4-4M4 20h16"/></svg>
+            <span data-i18n="android.apk.btn">Aplikasi LiaPS</span>
           </a>
         </p>
       </div>
 
-      <h3 style="margin-top:22px" data-i18n="win.bat.t">Cara 2: Pakai .bat (GT Resmi)</h3>
-      <p data-i18n="win.bat.d">Pakai Growtopia resmi dari PC dan jalankan file .bat sesuai langkah di bawah.</p>
-      <p class="verpill" data-i18n="win.s2">Langkah pakai file .bat</p>
-      <ol class="steps">
-        <li data-i18n="win.1"></li>
-        <li data-i18n="win.2"></li>
-        <li>
-          <p><a class="dl" data-config-download="download.windowsBat" href="assets/site/server.bat" download>
-            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 11l4 4 4-4M4 20h16"/></svg>
-            Download .bat
-          </a></p>
-        </li>
-        <li data-i18n="win.3"></li>
-        <li data-i18n="win.4"></li>
-        <li data-i18n="win.5"></li>
-      </ol>
-      <p class="note">
-        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
-        <span data-i18n="win.smartscreen"></span>
-      </p>
-
-      <details class="help" id="bantuan">
-        <summary>
-          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-          <span data-i18n="help.title"></span>
-        </summary>
-        <div>
-          <ol>
-            <li data-i18n="help.1"></li>
-            <li data-i18n="help.2"></li>
-            <li data-i18n="help.3"></li>
-            <li data-i18n="help.4"></li>
-          </ol>
-          <p data-i18n="help.more"></p>
-        </div>
-      </details>
-      <p style="margin-top:14px" data-i18n="win.leave"></p>
+      <div class="sub-box" style="margin-top:16px">
+        <p class="verpill" data-i18n="android.pt.badge">Tutorial PowerTunnel</p>
+        <ol class="steps">
+          <li>
+            <span data-i18n="android.pt.1"></span>
+            <p><a class="dl alt" data-config-href="download.powerTunnel" href="https://github.com/krlvm/PowerTunnel-Android/releases" target="_blank" rel="noopener">
+              <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 11l4 4 4-4M4 20h16"/></svg>
+              <span data-i18n="android.pt.btn">Download PowerTunnel</span>
+            </a></p>
+          </li>
+          <li>
+            <span data-i18n="android.pt.2"></span>
+            <div class="cmd">
+              <code id="pt-hosts-url" data-config="download.powerTunnelUrl">https://gtpshosting.web.id/raw/LIAPS</code>
+              <button class="copy" type="button" data-copy="#pt-hosts-url" data-toast-key="toast.url">
+                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                <span data-i18n="copy.url">Copy URL</span>
+              </button>
+            </div>
+          </li>
+          <li data-i18n="android.pt.3"></li>
+          <li data-i18n="android.pt.4"></li>
+        </ol>
+      </div>
     </div>
 
-    <!-- ANDROID -->
-    <div class="card panel" id="tut-android" role="tabpanel" aria-labelledby="tab-android" hidden>
-      <h3 data-i18n="android.only">SEMUA VERSI ANDROID · APK / GROWTOPIA 5.58</h3>
-
-      <h3 data-i18n="android.apk.t">Cara 1: APK Langsung Main</h3>
-      <p data-i18n="android.apk.d">Unduh dan instal APK-nya, langsung masuk ke server tanpa setting hosts tambahan.</p>
-      <p>
-        <a class="dl" data-config-download="download.androidApk" href="#" target="_blank" rel="noopener">
-          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 11l4 4 4-4M4 20h16"/></svg>
-          Download .apk
-        </a>
-        <a class="dl alt" data-config-href="discord" href="#" target="_blank" rel="noopener" data-i18n="android.join">Gabung Discord</a>
-      </p>
-
-      <h3 style="margin-top:22px" data-i18n="android.p11.t">Cara 2: GT 5.58 + Aplikasi Hosts</h3>
-      <p data-i18n="android.p11.d">Ikuti tutorial di bawah ini (Android 11 – 13+): pasang Growtopia 5.58, lalu pakai PowerTunnel, Hosts Go atau Virtual Host.</p>
-      <p class="note">
-        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
-        <span data-i18n="android.p13.d"></span>
-      </p>
-
-      <p class="verpill" data-i18n="android.s1">Langkah 1: Pasang Growtopia 5.58</p>
-      <ol class="steps">
-        <li data-i18n="android.g1"></li>
-        <li>
-          <p data-i18n="android.g2"></p>
-          <p><a class="dl alt" data-config-download="download.growtopiaApk" href="#" target="_blank" rel="noopener">Growtopia 5.58 (APKPure)</a></p>
-        </li>
-        <li data-i18n="android.g3"></li>
-        <li data-i18n="android.g4"></li>
-      </ol>
-
-      <p class="verpill" data-i18n="android.s2">Langkah 2: Pilih salah satu aplikasi</p>
-      <p data-i18n="android.url"></p>
-      <p>
-        <code id="hosts-value" data-config="download.hostsEntry">growtopia.liaps.site</code>
-        <button class="copy" type="button" data-copy="#hosts-value" data-toast-key="toast.hosts">
-          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-          <span data-i18n="copy">Salin</span>
-        </button>
-      </p>
-
-      <h3 style="margin-top:20px" data-i18n="android.pt.t">PowerTunnel (disarankan)</h3>
-      <ol class="steps">
-        <li data-i18n="android.pt.1"></li>
-        <li data-i18n="android.pt.2"></li>
-        <li data-i18n="android.pt.3"></li>
-        <li data-i18n="android.pt.4"></li>
-      </ol>
-
-      <h3 style="margin-top:20px" data-i18n="android.hg.t">Hosts Go</h3>
-      <ol class="steps">
-        <li data-i18n="android.hg.1"></li>
-        <li data-i18n="android.hg.2"></li>
-        <li data-i18n="android.hg.3"></li>
-        <li data-i18n="android.hg.4"></li>
-      </ol>
-
-      <h3 style="margin-top:20px" data-i18n="android.vh.t">Virtual Host</h3>
-      <ol class="steps">
-        <li data-i18n="android.vh.1"></li>
-        <li>
-          <p data-i18n="android.vh.2"></p>
-          <p><a class="dl alt" data-config-download="download.hostsFile" href="assets/site/server-hosts.txt" download>Download hosts file</a></p>
-        </li>
-        <li data-i18n="android.vh.3"></li>
-        <li data-i18n="android.vh.4"></li>
-      </ol>
-
-      <p class="note">
-        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
-        <span data-i18n="android.dns"></span>
-      </p>
-      <p data-i18n="android.leave"></p>
-    </div>
-
-    <!-- IOS -->
+    <!-- ==================== iOS ==================== -->
     <div class="card panel" id="tut-ios" role="tabpanel" aria-labelledby="tab-ios" hidden>
-      <h3 data-i18n="ios.safari">Buka halaman ini di Safari. Browser lain tidak bisa memasang profil.</h3>
-      <ol class="steps">
-        <li data-i18n="ios.1"></li>
-        <li>
-          <p><a class="dl" data-config-download="download.iosProfile" href="assets/site/ios-dns.mobileconfig" download>Download profil</a></p>
-        </li>
-        <li data-i18n="ios.2"></li>
-        <li data-i18n="ios.3"></li>
-        <li data-i18n="ios.4"></li>
-        <li data-i18n="ios.5"></li>
-      </ol>
-      <p class="note">
-        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
-        <span data-i18n="ios.surge"></span>
-      </p>
+      <h3 data-i18n="ios.title">Cara masuk di iOS</h3>
 
-      <h3 style="margin-top:22px" data-i18n="ios.rgt.t">Cara balik ke Growtopia asli (RGT)</h3>
-      <ol class="steps">
-        <li data-i18n="ios.rgt.1"></li>
-        <li data-i18n="ios.rgt.2"></li>
-        <li data-i18n="ios.rgt.3"></li>
-      </ol>
+      <!-- Cara 1: iOS Profile (no app) -->
+      <div class="sub-box">
+        <p class="verpill" data-i18n="ios.prof.badge">Cara 1 · Tanpa Aplikasi</p>
+        <h4 data-i18n="ios.prof.t">iOS Profile (no app)</h4>
+        <p>
+          <a class="dl" data-config-href="download.iosProfile" href="https://gtpshosting.web.id/ios/LIAPS/profile" target="_blank" rel="noopener">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 11l4 4 4-4M4 20h16"/></svg>
+            <span data-i18n="ios.prof.btn">Download Profile</span>
+          </a>
+        </p>
+        <ol class="steps">
+          <li data-i18n="ios.prof.1"></li>
+          <li data-i18n="ios.prof.2"></li>
+          <li data-i18n="ios.prof.3"></li>
+          <li data-i18n="ios.prof.4"></li>
+          <li data-i18n="ios.prof.5"></li>
+        </ol>
+      </div>
+
+      <!-- Cara 2: Surge 6 Tutorial -->
+      <div class="sub-box" style="margin-top:16px">
+        <p class="verpill" data-i18n="ios.surge.badge">Cara 2 · Menggunakan Surge 6</p>
+        <h4 data-i18n="ios.surge.t">Surge 6 Tutorial</h4>
+        <p><b data-i18n="cert.title">Certificate Required (Growtopia V5.59+)</b> — <span data-i18n="cert.desc"></span></p>
+        <p>
+          <a class="dl" data-config-href="download.certificate" href="https://gtpshosting.web.id/gtps-ca.crt?v=2" target="_blank" rel="noopener">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 11l4 4 4-4M4 20h16"/></svg>
+            <span data-i18n="cert.btn">Download Certificate</span>
+          </a>
+        </p>
+        <p class="note warn">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.6L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/></svg>
+          <span data-i18n="cert.note"></span>
+        </p>
+        <ol class="steps">
+          <li data-i18n="ios.cert.1"></li>
+          <li data-i18n="ios.cert.2"></li>
+          <li data-i18n="ios.cert.3"></li>
+          <li data-i18n="ios.cert.4"></li>
+        </ol>
+
+        <p class="verpill" style="margin-top:18px" data-i18n="ios.surge.step2">Langkah Kedua · Setup Surge 6</p>
+        <ol class="steps">
+          <li data-i18n="ios.surge.1"></li>
+          <li>
+            <span data-i18n="ios.surge.2"></span>
+            <div class="cmd">
+              <code id="surge-url" data-config="download.surgeUrl">https://gtpshosting.web.id/ios/LIAPS</code>
+              <button class="copy" type="button" data-copy="#surge-url" data-toast-key="toast.url">
+                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                <span data-i18n="copy.url">Copy URL</span>
+              </button>
+            </div>
+            <p><a class="dl alt" href="surge:///install-config?url=https%3A%2F%2Fgtpshosting.web.id%2Fios%2FLIAPS">
+              <span data-i18n="ios.surge.open">Open in Surge</span>
+            </a></p>
+          </li>
+          <li data-i18n="ios.surge.3"></li>
+          <li data-i18n="ios.surge.4"></li>
+        </ol>
+      </div>
     </div>
 
-    <!-- MAC -->
+    <!-- ==================== MAC ==================== -->
     <div class="card panel" id="tut-mac" role="tabpanel" aria-labelledby="tab-mac" hidden>
-      <h3 data-i18n="mac.title">Cara masuk di Mac</h3>
-      <ol class="steps">
-        <li data-i18n="mac.1"></li>
-        <li data-i18n="mac.2"></li>
-        <li data-i18n="mac.3"></li>
-        <li>
-          <div class="cmd">
-            <code id="mac-cmd">curl -fsSL https://liaps.site/assets/site/server-mac.sh | sudo bash</code>
-            <button class="copy" type="button" data-copy="#mac-cmd" data-toast-key="toast.cmd">
-              <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-              <span data-i18n="copy">Salin</span>
-            </button>
-          </div>
-        </li>
-        <li data-i18n="mac.4"></li>
-        <li data-i18n="mac.5"></li>
-      </ol>
-      <p class="note">
-        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
-        <span data-i18n="mac.note"></span>
-      </p>
-      <p data-i18n="mac.leave"></p>
+      <h3 data-i18n="mac.title">Cara masuk di macOS</h3>
+
+      <div class="sub-box">
+        <p class="verpill" data-i18n="cert.badge">Sertifikat Wajib · Growtopia V5.59+</p>
+        <h4 data-i18n="cert.title">Certificate Required (Growtopia V5.59+)</h4>
+        <p data-i18n="cert.desc">Versi Growtopia terbaru mewajibkan sertifikat GTPS Hosting dipercaya sebelum terhubung ke server ini.</p>
+        <p>
+          <a class="dl" data-config-href="download.certificate" href="https://gtpshosting.web.id/gtps-ca.crt?v=2" target="_blank" rel="noopener">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 11l4 4 4-4M4 20h16"/></svg>
+            <span data-i18n="cert.btn">Download Certificate</span>
+          </a>
+        </p>
+        <p class="note warn">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.6L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/></svg>
+          <span data-i18n="cert.note"></span>
+        </p>
+        <ol class="steps">
+          <li data-i18n="mac.cert.1"></li>
+          <li data-i18n="mac.cert.2"></li>
+          <li data-i18n="mac.cert.3"></li>
+          <li data-i18n="mac.cert.4"></li>
+        </ol>
+      </div>
+
+      <div class="sub-box" style="margin-top:16px">
+        <p class="verpill" data-i18n="mac.hosts.badge">Pengaturan File Hosts macOS</p>
+        <ol class="steps">
+          <li data-i18n="mac.hosts.1"></li>
+          <li>
+            <span data-i18n="mac.hosts.2"></span>
+            <div class="cmd">
+              <code id="mac-cmd">sudo nano /etc/hosts</code>
+              <button class="copy" type="button" data-copy="#mac-cmd" data-toast-key="toast.cmd">
+                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                <span data-i18n="copy">Salin</span>
+              </button>
+            </div>
+          </li>
+          <li>
+            <span data-i18n="mac.hosts.3"></span>
+            <div class="hosts-box">
+              <pre id="mac-hosts-entries">149.202.58.185 www.growtopia1.com
+149.202.58.185 www.growtopia2.com</pre>
+              <button class="copy" type="button" data-copy="#mac-hosts-entries" data-toast-key="toast.hosts">
+                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                <span data-i18n="copy.hosts">Copy Hosts</span>
+              </button>
+            </div>
+          </li>
+          <li data-i18n="mac.hosts.4"></li>
+        </ol>
+      </div>
     </div>
   </section>
 
   <!-- ===================== FITUR ===================== -->
-  <section class="block" id="fitur">
+  <section class="block dashboard-section" id="fitur">
     <p class="eyebrow" data-i18n="feat.eyebrow">Fitur</p>
     <h2 data-i18n="feat.title">Yang cuma ada di server ini</h2>
     <p class="lead" data-i18n="feat.lead">Item dan event buatan sendiri, dirancang supaya farming dan main bareng lebih seru.</p>
     <div class="features" id="features"></div>
-    <p style="margin-top:18px">
-      <a class="btn btn-ghost" href="items.html">
-        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-        <span data-i18n="feat.view">Lihat efek item</span>
-      </a>
-    </p>
   </section>
 
   <!-- ===================== KOMUNITAS ===================== -->
-  <section class="block" id="komunitas">
+  <section class="block dashboard-section" id="komunitas">
     <p class="eyebrow" data-i18n="comm.eyebrow">Komunitas</p>
     <h2 data-i18n="comm.title">Main bareng, update duluan</h2>
     <p class="lead" data-i18n="comm.lead">Info event, giveaway, bantuan staff dan pengumuman update ada di Discord dan grup WhatsApp.</p>
@@ -388,26 +426,26 @@
     <div class="split">
       <article class="card promo green reveal">
         <h3 data-i18n="discord">Gabung Discord</h3>
-        <p>Ticket bantuan, pengumuman update, giveaway, dan channel khusus tiap event. Staff fast response 24/7.</p>
-        <a class="btn btn-accent" data-config-href="discord" href="#" target="_blank" rel="noopener" data-i18n="discord">Gabung Discord</a>
+        <p data-i18n="comm.discord.d">Ticket bantuan, pengumuman update, giveaway, dan channel khusus tiap event. Staff fast response 24/7.</p>
+        <a class="btn btn-accent" data-config-href="discord" href="https://discord.gg/nx6ENhp8c6" target="_blank" rel="noopener" data-i18n="discord">Gabung Discord</a>
       </article>
 
       <article class="card promo reveal">
         <h3 data-i18n="whatsapp">Gabung grup WhatsApp</h3>
-        <p>Pengumuman cepat, info event, dan kabar terbaru yang sering dipakai pemain.</p>
-        <a class="btn btn-wa" data-config-href="whatsappGroup" href="#" target="_blank" rel="noopener" data-i18n="whatsapp">Gabung grup WhatsApp</a>
+        <p data-i18n="comm.wa.d">Pengumuman cepat, info event, dan kabar terbaru yang sering dipakai pemain.</p>
+        <a class="btn btn-wa" data-config-href="whatsappGroup" href="https://chat.whatsapp.com/HM5gALp0ZjV5v5nEkWjdk6" target="_blank" rel="noopener" data-i18n="whatsapp">Gabung grup WhatsApp</a>
       </article>
 
       <article class="card promo reveal">
         <h3 data-i18n="wachannel">Ikuti saluran WhatsApp</h3>
-        <p>Saluran broadcast resmi: info maintenance, event mingguan, dan update server.</p>
-        <a class="btn btn-ghost" data-config-href="whatsappChannel" href="#" target="_blank" rel="noopener" data-i18n="wachannel">Ikuti saluran WhatsApp</a>
+        <p data-i18n="comm.channel.d">Saluran broadcast resmi: info maintenance, event mingguan, dan update server.</p>
+        <a class="btn btn-ghost" data-config-href="whatsappChannel" href="https://whatsapp.com/channel/0029Vb9Uadv0gcfT3RVqVx1R" target="_blank" rel="noopener" data-i18n="wachannel">Ikuti saluran WhatsApp</a>
       </article>
 
       <article class="card promo reveal">
         <h3 data-i18n="tiktok">Follow TikTok</h3>
-        <p>Video gameplay, daftar item eksklusif, dan giveaway singkat tiap minggu.</p>
-        <a class="btn btn-ghost" data-config-href="tiktok" href="#" target="_blank" rel="noopener" data-i18n="tiktok">Follow TikTok</a>
+        <p data-i18n="comm.tiktok.d">Video gameplay, daftar item eksklusif, dan giveaway singkat tiap minggu.</p>
+        <a class="btn btn-ghost" data-config-href="tiktok" href="https://www.tiktok.com/@naelliots" target="_blank" rel="noopener" data-i18n="tiktok">Follow TikTok</a>
       </article>
     </div>
   </section>
@@ -417,7 +455,7 @@
 <!-- ===================== FOOTER ===================== -->
 <footer>
   <div class="flinks">
-    <a href="#panduan" data-i18n="nav.play">Cara Main</a>
+    <a href="#panduan" data-open-guide data-i18n="nav.play">Cara Main</a>
     <a href="#fitur" data-i18n="nav.features">Fitur</a>
     <a href="#komunitas" data-i18n="nav.community">Komunitas</a>
   </div>

@@ -9,13 +9,14 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
   /* ------------------------------------------------------------
-     Bilingual strings
+     Bilingual strings (ID & EN)
      ------------------------------------------------------------ */
   var TEXT = {
     id: {
       'nav.play': 'Cara Main',
       'nav.features': 'Fitur',
       'nav.community': 'Komunitas',
+      'nav.back': 'Kembali',
       'stat.online': 'Pemain online',
       'stat.online.s': 'Main sekarang juga',
       'stat.hours': 'Jam online',
@@ -32,90 +33,93 @@
       'unknown': 'Status tidak tersedia',
       'players': function (n) { return n + ' pemain online'; },
       'info.site': 'Website',
-      'info.ip': 'Alamat server',
+      'info.community': 'Grup Komunitas',
       'info.discord': 'Undangan Discord',
       'copy': 'Salin',
+      'copy.url': 'Copy URL',
+      'copy.hosts': 'Copy Hosts',
       'copied': 'Tersalin',
       'toast.site': 'Link website disalin',
+      'toast.community': 'Link komunitas disalin',
       'toast.discord': 'Link Discord disalin',
       'toast.fail': 'Gagal menyalin, salin manual ya',
-      'toast.hosts': 'Alamat hosts disalin',
+      'toast.hosts': 'Baris hosts disalin',
+      'toast.url': 'URL disalin',
       'toast.cmd': 'Perintah disalin',
+
       'play.eyebrow': 'Cara Main',
       'play.title': 'Pilih perangkatmu',
-      'play.lead': 'Pakai Growtopia resmi, tanpa aplikasi tambahan di PC. Ikuti langkah sesuai perangkat, cuma beberapa menit.',
+      'play.lead': 'Ikuti panduan sesuai perangkatmu untuk memasang sertifikat & menghubungkan Growtopia ke Lia Private Server.',
+
+      /* Sertifikat Umum (Windows, iOS Surge, macOS) */
+      'cert.badge': 'Sertifikat Wajib · Growtopia V5.59+',
+      'cert.title': 'Certificate Required (Growtopia V5.59+)',
+      'cert.desc': 'Versi Growtopia terbaru mewajibkan sertifikat GTPS Hosting dipercaya sebelum terhubung ke server ini.',
+      'cert.note': 'Hanya instal sertifikat yang diunduh langsung dari GTPS Hosting. Jangan pernah menginstal sertifikat yang dikirim pemain lain atau situs tidak dikenal.',
+      'cert.btn': 'Download Certificate',
+
+      /* WINDOWS */
       'win.title': 'Cara masuk di Windows',
-      'win.exe.t': 'Cara 1: Windows Installer (.exe)',
-      'win.exe.d': 'Unduh dan jalankan installer untuk pasang otomatis tanpa ribet.',
-      'win.bat.t': 'Cara 2: Pakai .bat (GT Resmi)',
-      'win.bat.d': 'Pakai Growtopia resmi dari PC dan jalankan file .bat sesuai langkah di bawah.',
-      'win.s2': 'Langkah pakai file .bat',
-      'win.1': 'Pasang Growtopia resmi untuk PC dari <a href="https://growtopiagame.com" target="_blank" rel="noopener">growtopiagame.com</a> kalau belum punya.',
-      'win.2': 'Unduh file .bat (kalau browser bertanya, pilih <b>Keep</b> / <b>Simpan</b>):',
-      'win.3': 'Klik dua kali file .bat (atau klik kanan &rarr; <b>Run as administrator</b>), lalu pilih <b>Yes</b> saat Windows minta izin administrator.',
-      'win.4': 'Tutup Growtopia kalau sedang terbuka, lalu buka lagi dan klik <b>Play Online</b>.',
-      'win.5': 'Pilih <b>Masuk sebagai tamu / buat akun</b> untuk membuat GrowID baru, atau login dengan GrowID server-mu.',
-      'win.smartscreen': 'Kalau muncul "Windows protected your PC", klik <b>More info</b> &rarr; <b>Run anyway</b>.',
-      'win.leave': 'Mau main di Growtopia asli lagi? Jalankan file .bat lagi, ketik <b>H</b> lalu Enter.',
-      'help.title': 'Muncul error "Access to the path ... hosts is denied"?',
-      'help.1': 'Unduh ulang file .bat dari tombol di atas. Versi terbaru otomatis membuka kunci file hosts, jadi biasanya langsung beres.',
-      'help.2': 'Klik kanan file .bat &rarr; <b>Run as administrator</b> &rarr; <b>Yes</b>.',
-      'help.3': 'Masih gagal? Berarti antivirus mengunci file hosts. Matikan sementara perlindungannya, jalankan file .bat lagi, lalu <b>nyalakan lagi</b> antivirusnya.',
-      'help.4': 'Pakai Windows Security? Buka <b>Windows Security</b> &rarr; <b>Virus &amp; threat protection</b> &rarr; <b>Protection history</b>. Kalau ada file dari server kami yang diblokir, pilih <b>Actions</b> &rarr; <b>Allow on device</b>.',
-      'help.more': 'Masih belum bisa? Buka ticket di Discord dan kirim screenshot errornya, staff akan bantu.',
-      'soon': 'Segera hadir',
-      'android.short': 'APK / GT 5.58',
-      'android.only': 'SEMUA VERSI ANDROID · APK / GROWTOPIA 5.58',
-      'android.apk.t': 'Cara 1: APK Langsung Main',
-      'android.apk.d': 'Unduh dan instal APK-nya, langsung masuk ke server tanpa setting hosts tambahan.',
-      'android.p11.t': 'Cara 2: GT 5.58 + Aplikasi Hosts',
-      'android.p11.d': 'Ikuti tutorial di bawah ini (Android 11 – 13+): pasang Growtopia 5.58, lalu pakai PowerTunnel, Hosts Go atau Virtual Host.',
-      'android.p13.t': 'Android 13 ke atas?',
-      'android.p13.d': 'Bisa pakai tutorial di bawah juga, atau pakai APK Custom di Discord kami.',
-      'android.join': 'Gabung Discord',
-      'android.s1': 'Langkah 1: Pasang Growtopia 5.58',
-      'android.g1': 'Hapus dulu Growtopia yang sekarang (dari Play Store). Akun Growtopia asli kamu aman, tersimpan di server Growtopia.',
-      'android.g2': 'Unduh Growtopia 5.58 asli dari sumber resmi di bawah:',
-      'android.g3': 'File-nya berformat <b>XAPK</b>. Pasang lewat aplikasi APKPure (tombol Install di halaman tadi), lalu izinkan <b>Instal dari sumber ini</b> kalau diminta.',
-      'android.g4': 'Matikan update otomatis: buka Growtopia di <b>Play Store &rarr; titik tiga &rarr; matikan Aktifkan update otomatis</b>. Kalau ter-update ke versi baru, ulangi langkah ini.',
-      'android.s2': 'Langkah 2: Pilih salah satu aplikasi',
-      'android.url': 'Ketiga aplikasi di bawah memakai alamat hosts server ini:',
-      'android.pt.t': 'PowerTunnel (disarankan)',
-      'android.pt.1': 'Pasang <b>PowerTunnel</b>:',
-      'android.pt.2': 'Buka PowerTunnel &rarr; <b>Plugins</b> &rarr; <b>Hosts</b> &rarr; buka <b>Settings</b>.',
-      'android.pt.3': 'Tempel alamat hosts di atas (tombol <b>Salin</b>), lalu kembali.',
-      'android.pt.4': 'Tekan tombol <b>CONNECT</b>, lalu buka Growtopia 5.58.',
-      'android.hg.t': 'Hosts Go',
-      'android.hg.1': 'Pasang <b>Hosts Go</b> dari Play Store:',
-      'android.hg.2': 'Buka Hosts Go &rarr; <b>Hosts Editor</b> &rarr; aktifkan &rarr; <b>Download Hosts File</b>.',
-      'android.hg.3': 'Tempel alamat hosts di atas (tombol <b>Salin</b>), lalu <b>Apply</b>.',
-      'android.hg.4': 'Tekan <b>START</b>, lalu buka Growtopia 5.58.',
-      'android.vh.t': 'Virtual Host',
-      'android.vh.1': 'Pasang <b>Virtual Hosts</b> (file APK di halaman GitHub resminya):',
-      'android.vh.2': 'Unduh file hosts server kami:',
-      'android.vh.3': 'Buka Virtual Hosts &rarr; <b>SELECT HOSTS FILE</b> &rarr; pilih file hosts dari folder Download.',
-      'android.vh.4': 'Nyalakan tombolnya, lalu buka Growtopia 5.58.',
-      'android.dns': 'Masih tidak bisa masuk? Matikan <b>Private DNS</b>: <b>Pengaturan &rarr; Koneksi &rarr; Private DNS &rarr; Nonaktif</b>.',
-      'android.leave': 'Mau main di Growtopia asli lagi? Matikan aplikasi hosts-nya (DISCONNECT / STOP), lalu update Growtopia dari Play Store.',
-      'ios.safari': 'Buka halaman ini di <b>Safari</b>. Browser lain tidak bisa memasang profil.',
-      'ios.1': 'Unduh profil server, lalu pilih <b>Izinkan</b>:',
-      'ios.2': 'Buka <b>Pengaturan &rarr; Umum &rarr; VPN &amp; Manajemen Perangkat</b> &rarr; profil server &rarr; <b>Instal</b>.',
-      'ios.3': 'Masih di <b>VPN &amp; Manajemen Perangkat</b>, buka <b>DNS</b> dan pastikan DNS server yang terpilih.',
-      'ios.4': 'Buka <b>Pengaturan &rarr; Umum &rarr; Mengenai &rarr; Pengaturan Kepercayaan Sertifikat</b>, lalu nyalakan sertifikat server.',
-      'ios.5': 'Tutup Growtopia sepenuhnya (geser ke atas dari app switcher), buka lagi, login seperti biasa, dan kamu masuk ke server kami. Nggak perlu aplikasi tambahan.',
-      'ios.surge': 'Dulu pakai Surge? Matikan Surge dan hapus profil lama dulu, baru pasang profil baru ini.',
-      'ios.rgt.t': 'Cara balik ke Growtopia asli (RGT)',
-      'ios.rgt.1': 'Buka <b>Pengaturan &rarr; Umum &rarr; VPN &amp; Manajemen Perangkat &rarr; DNS</b>.',
-      'ios.rgt.2': 'Pilih <b>Otomatis</b>, jangan DNS server kami.',
-      'ios.rgt.3': 'Tutup Growtopia sepenuhnya, lalu buka lagi. Sekarang kamu masuk ke Growtopia asli.',
-      'mac.title': 'Cara masuk di Mac',
-      'mac.1': 'Pasang Growtopia resmi untuk Mac dari <a href="https://growtopiagame.com" target="_blank" rel="noopener">growtopiagame.com</a> kalau belum punya.',
-      'mac.2': 'Buka <b>Terminal</b>: tekan <b>Cmd + Spasi</b>, ketik <b>Terminal</b>, lalu Enter.',
-      'mac.3': 'Salin perintah ini, tempel di Terminal, lalu tekan Enter:',
-      'mac.4': 'Ketik <b>password Mac</b>-mu lalu Enter. Hurufnya memang tidak kelihatan saat diketik. Kalau muncul jendela minta izin, masukkan password lagi dan pilih <b>Update Settings</b> / <b>Izinkan</b>.',
-      'mac.5': 'Tunggu sampai muncul <b>Berhasil!</b>, tutup Growtopia kalau sedang terbuka, lalu buka lagi dan klik <b>Play Online</b>.',
-      'mac.note': 'Cara Mac ini masih baru. Kalau tidak bisa masuk, buka ticket di Discord ya.',
-      'mac.leave': 'Mau main di Growtopia asli lagi? Jalankan perintah ini di Terminal:',
+      'win.cert.1': '<b>Download the Certificate</b> — Unduh root certificate GTPS Hosting menggunakan tombol di atas.',
+      'win.cert.2': '<b>Install Certificate</b> — Klik dua kali sertifikat yang sudah diunduh &rarr; <b>Install Certificate</b> &rarr; pilih <b>Local Machine</b>.',
+      'win.cert.3': '<b>Choose Trusted Root Store</b> — Pilih <b>"Place all certificates in the following store"</b> &rarr; <b>Browse</b> &rarr; <b>Trusted Root Certification Authorities</b> &rarr; <b>Finish</b>.',
+      'win.cert.4': '<b>Continue Setup</b> — Lanjutkan dengan pengaturan file hosts Windows di bawah ini.',
+      'win.hosts.badge': 'Pengaturan File Hosts Windows',
+      'win.hosts.1': '<b>Run Notepad as Administrator</b> — Klik kanan Notepad lalu pilih <b>"Run as Administrator"</b>.',
+      'win.hosts.2': '<b>Open hosts file</b> — Buka menu <b>File &rarr; Open</b> lalu arahkan ke lokasi berikut:',
+      'win.hosts.3': '<b>Add entries</b> — Klik tombol <b>Copy Hosts</b> di bawah, tempelkan kedua baris tersebut di bagian paling bawah file, lalu simpan (<b>Ctrl + S</b>):',
+      'win.hosts.4': '<b>Launch Growtopia</b> — Buka Growtopia dan klik <b>Play</b>.',
+
+      /* ANDROID */
+      'android.title': 'Cara masuk di Android',
+      'android.apk.badge': 'Aplikasi Langsung Main',
+      'android.apk.t': 'Aplikasi LiaPS (APK)',
+      'android.apk.d': 'Unduh dan instal Aplikasi LiaPS langsung di perangkat Android kamu untuk masuk ke server.',
+      'android.apk.btn': 'Aplikasi LiaPS',
+      'android.pt.badge': 'Tutorial PowerTunnel',
+      'android.pt.btn': 'Download PowerTunnel',
+      'android.pt.1': '<b>Install PowerTunnel</b> — Unduh dari rilis resmi dan instal APK-nya di perangkatmu.',
+      'android.pt.2': '<b>Configure Host Settings</b> — Buka PowerTunnel &rarr; <b>☰</b> &rarr; <b>Host Settings</b> &rarr; <b>Host list URL</b>. Klik <b>Copy URL</b> lalu tempel ke PowerTunnel:',
+      'android.pt.3': '<b>Start</b> — Atur <b>Update period</b> ke <b>On start</b>, lalu tekan <b>Start</b>.',
+      'android.pt.4': '<b>Launch Growtopia</b> — Buka Growtopia dan klik <b>Play</b>.',
+
+      /* iOS */
+      'ios.title': 'Cara masuk di iOS',
+      'ios.prof.badge': 'Cara 1 · Tanpa Aplikasi',
+      'ios.prof.t': 'iOS Profile (no app)',
+      'ios.prof.btn': 'Download Profile',
+      'ios.prof.1': '<b>Download the profile</b> — Buka halaman ini di <b>Safari</b> (bukan Chrome), tekan <b>Download Profile</b>, lalu pilih <b>Allow</b>.',
+      'ios.prof.2': '<b>Install the profile</b> — Buka <b>Settings</b>, ketuk <b>Profile Downloaded</b> di bagian atas, lalu ketuk <b>Install</b> dan masukkan passcode kamu.',
+      'ios.prof.3': '<b>Trust the certificate</b> — Buka <b>Settings &rarr; General &rarr; About &rarr; Certificate Trust Settings</b> dan aktifkan <b>GTPS Hosting CA</b>.',
+      'ios.prof.4': '<b>Check the DNS setting</b> — Buka <b>Settings &rarr; General &rarr; VPN &amp; Device Management &rarr; DNS</b> dan pastikan <b>GTPS DNS</b> sudah terpilih.',
+      'ios.prof.5': '<b>Launch Growtopia</b> — Matikan Surge atau aplikasi VPN lainnya, buka Growtopia dan klik <b>Play</b>.',
+
+      'ios.surge.badge': 'Cara 2 · Menggunakan Surge 6',
+      'ios.surge.t': 'Surge 6 Tutorial',
+      'ios.cert.1': '<b>Download the Certificate</b> — Buka link sertifikat di atas lewat <b>Safari</b>. iOS akan menampilkan notifikasi profil telah diunduh.',
+      'ios.cert.2': '<b>Install the Profile</b> — Buka <b>Settings &rarr; General &rarr; VPN &amp; Device Management</b> &rarr; pilih profil <b>GTPS Hosting CA</b> yang diunduh &rarr; <b>Install</b>.',
+      'ios.cert.3': '<b>Enable Full Trust</b> — Buka <b>Settings &rarr; General &rarr; About &rarr; Certificate Trust Settings</b>. Aktifkan <b>"Full Trust"</b> untuk <b>GTPS Hosting CA</b>. Menginstal profil saja belum cukup.',
+      'ios.cert.4': '<b>Continue Setup</b> — Setelah Full Trust aktif, lanjutkan ke pengaturan Surge di bawah ini.',
+      'ios.surge.step2': 'Langkah Kedua · Setup Surge 6',
+      'ios.surge.1': '<b>Install Surge 6</b> — Unduh Surge dari App Store (membutuhkan iOS 17 atau lebih baru).',
+      'ios.surge.2': '<b>Import the profile</b> — Tekan <b>Open in Surge</b> dan biarkan Surge memasang profilnya. Atau di Surge buka <b>Profile &rarr; Download Profile from URL</b> lalu tempel URL yang disalin:',
+      'ios.surge.open': 'Open in Surge',
+      'ios.surge.3': '<b>Start Surge</b> — Nyalakan Surge dan tekan <b>Allow</b> saat iOS meminta izin menambahkan konfigurasi VPN.',
+      'ios.surge.4': '<b>Launch Growtopia</b> — Buka Growtopia dan klik <b>Play</b>.',
+
+      /* MAC */
+      'mac.title': 'Cara masuk di macOS',
+      'mac.cert.1': '<b>Download the Certificate</b> — Unduh root certificate GTPS Hosting menggunakan tombol di atas.',
+      'mac.cert.2': '<b>Add it to Keychain</b> — Buka sertifikat dengan <b>Keychain Access</b> dan tambahkan ke keychain <b>System</b>.',
+      'mac.cert.3': '<b>Enable Trust</b> — Buka sertifikat <b>GTPS Hosting CA</b> &rarr; perluas bagian <b>Trust</b> &rarr; ubah <b>"When using this certificate"</b> menjadi <b>Always Trust</b>.',
+      'mac.cert.4': '<b>Continue Setup</b> — Lanjutkan dengan pengaturan file hosts di bawah ini.',
+      'mac.hosts.badge': 'Pengaturan File Hosts macOS',
+      'mac.hosts.1': '<b>Open Terminal</b> — Buka Terminal lewat Spotlight &rarr; ketik <b>"Terminal"</b> dan tekan Enter.',
+      'mac.hosts.2': '<b>Edit hosts file</b> — Jalankan perintah berikut di Terminal:',
+      'mac.hosts.3': '<b>Add entries</b> — Klik <b>Copy Hosts</b>, tempelkan kedua baris berikut di bagian paling bawah file, lalu simpan dengan <b>Ctrl + X</b> lalu <b>Y</b>:',
+      'mac.hosts.4': '<b>Launch Growtopia</b> — Buka Growtopia dan klik <b>Play</b>.',
+
+      /* FITUR & KOMUNITAS */
       'feat.eyebrow': 'Fitur',
       'feat.title': 'Yang cuma ada di server ini',
       'feat.lead': 'Item dan event buatan sendiri, dirancang supaya farming dan main bareng lebih seru.',
@@ -125,6 +129,10 @@
       'comm.eyebrow': 'Komunitas',
       'comm.title': 'Main bareng, update duluan',
       'comm.lead': 'Info event, giveaway, bantuan staff dan pengumuman update ada di Discord dan grup WhatsApp.',
+      'comm.discord.d': 'Ticket bantuan, pengumuman update, giveaway, dan channel khusus tiap event. Staff fast response 24/7.',
+      'comm.wa.d': 'Pengumuman cepat, info event, dan kabar terbaru yang sering dipakai pemain.',
+      'comm.channel.d': 'Saluran broadcast resmi: info maintenance, event mingguan, dan update server.',
+      'comm.tiktok.d': 'Video gameplay, daftar item eksklusif, dan giveaway singkat tiap minggu.',
       'discord': 'Gabung Discord',
       'whatsapp': 'Gabung grup WhatsApp',
       'wachannel': 'Ikuti saluran WhatsApp',
@@ -139,6 +147,7 @@
       'nav.play': 'How to Play',
       'nav.features': 'Features',
       'nav.community': 'Community',
+      'nav.back': 'Back',
       'stat.online': 'Players online',
       'stat.online.s': 'Jump in right now',
       'stat.hours': 'Hours online',
@@ -155,90 +164,93 @@
       'unknown': 'Status unavailable',
       'players': function (n) { return n + (n === 1 ? ' player online' : ' players online'); },
       'info.site': 'Website',
-      'info.ip': 'Server address',
+      'info.community': 'Community Group',
       'info.discord': 'Discord invite',
       'copy': 'Copy',
+      'copy.url': 'Copy URL',
+      'copy.hosts': 'Copy Hosts',
       'copied': 'Copied',
       'toast.site': 'Website link copied',
+      'toast.community': 'Community link copied',
       'toast.discord': 'Discord link copied',
       'toast.fail': 'Could not copy, please copy it by hand',
-      'toast.hosts': 'Hosts address copied',
+      'toast.hosts': 'Hosts entries copied',
+      'toast.url': 'URL copied',
       'toast.cmd': 'Command copied',
+
       'play.eyebrow': 'How to Play',
       'play.title': 'Pick your device',
-      'play.lead': 'Uses the official Growtopia, no extra app on PC. Follow the steps for your device; it only takes a few minutes.',
+      'play.lead': 'Follow the guide for your device to install the certificate and connect Growtopia to Lia Private Server.',
+
+      /* Common Certificate (Windows, iOS Surge, macOS) */
+      'cert.badge': 'Certificate Required · Growtopia V5.59+',
+      'cert.title': 'Certificate Required (Growtopia V5.59+)',
+      'cert.desc': 'Newer Growtopia versions require the GTPS Hosting certificate to be trusted before connecting on this platform.',
+      'cert.note': 'Only install the certificate downloaded directly from GTPS Hosting. Never install a certificate sent to you by another player or an unknown website.',
+      'cert.btn': 'Download Certificate',
+
+      /* WINDOWS */
       'win.title': 'How to join on Windows',
-      'win.exe.t': 'Option 1: Windows Installer (.exe)',
-      'win.exe.d': 'Download and run the installer for an easy automatic setup.',
-      'win.bat.t': 'Option 2: Use the .bat file (Official GT)',
-      'win.bat.d': 'Use the official Growtopia for PC and run the .bat file following the steps below.',
-      'win.s2': 'Steps Using the .bat file',
-      'win.1': 'Install the official Growtopia for PC from <a href="https://growtopiagame.com" target="_blank" rel="noopener">growtopiagame.com</a> if you don\'t have it yet.',
-      'win.2': 'Download the .bat file (if your browser asks, choose <b>Keep</b>):',
-      'win.3': 'Double-click the .bat file (or right-click &rarr; <b>Run as administrator</b>), then choose <b>Yes</b> when Windows asks for administrator access.',
-      'win.4': 'Close Growtopia if it is open, then start it again and click <b>Play Online</b>.',
-      'win.5': 'Choose <b>Masuk sebagai tamu / buat akun</b> (guest / create account) to make a new GrowID, or log in with your GrowID.',
-      'win.smartscreen': 'If you see "Windows protected your PC", click <b>More info</b> &rarr; <b>Run anyway</b>.',
-      'win.leave': 'Want to play the official Growtopia again? Run the .bat file again, type <b>H</b> and press Enter.',
-      'help.title': 'Getting "Access to the path ... hosts is denied"?',
-      'help.1': 'Download the .bat file again with the button above. The latest version unlocks the hosts file by itself, which usually fixes it.',
-      'help.2': 'Right-click the .bat file &rarr; <b>Run as administrator</b> &rarr; <b>Yes</b>.',
-      'help.3': 'Still failing? Your antivirus is locking the hosts file. Pause its protection for a moment, run the .bat file again, then <b>turn the antivirus back on</b>.',
-      'help.4': 'Using Windows Security? Open <b>Windows Security</b> &rarr; <b>Virus &amp; threat protection</b> &rarr; <b>Protection history</b>. If our file was blocked, choose <b>Actions</b> &rarr; <b>Allow on device</b>.',
-      'help.more': 'Still stuck? Open a ticket in our Discord and send a screenshot of the error; staff will help.',
-      'soon': 'Coming soon',
-      'android.short': 'APK / GT 5.58',
-      'android.only': 'EVERY ANDROID VERSION · APK / GROWTOPIA 5.58',
-      'android.apk.t': 'Option 1: Direct-Play APK',
-      'android.apk.d': 'Download and install the APK to join directly without extra hosts setup.',
-      'android.p11.t': 'Option 2: GT 5.58 + Hosts App',
-      'android.p11.d': 'Follow the guide below (Android 11 – 13+): install Growtopia 5.58, then use PowerTunnel, Hosts Go or Virtual Host.',
-      'android.p13.t': 'Android 13 or newer?',
-      'android.p13.d': 'The guide below works too, or use the Custom APK on our Discord.',
-      'android.join': 'Join Discord',
-      'android.s1': 'Step 1: Install Growtopia 5.58',
-      'android.g1': 'Uninstall your current Growtopia (from the Play Store) first. Your official Growtopia account is safe; it is stored on Growtopia\'s servers.',
-      'android.g2': 'Download the official Growtopia 5.58 from the source below:',
-      'android.g3': 'The file is an <b>XAPK</b>. Install it with the APKPure app (the Install button on that page) and allow <b>Install from this source</b> if asked.',
-      'android.g4': 'Turn off auto-update: open Growtopia in the <b>Play Store &rarr; three dots &rarr; untick Enable auto update</b>. If it updates anyway, repeat this step.',
-      'android.s2': 'Step 2: Pick one app',
-      'android.url': 'All three apps below use this hosts address:',
-      'android.pt.t': 'PowerTunnel (recommended)',
-      'android.pt.1': 'Install <b>PowerTunnel</b>:',
-      'android.pt.2': 'Open PowerTunnel &rarr; <b>Plugins</b> &rarr; <b>Hosts</b> &rarr; open <b>Settings</b>.',
-      'android.pt.3': 'Paste the hosts address above (the <b>Copy</b> button), then go back.',
-      'android.pt.4': 'Tap <b>CONNECT</b>, then open Growtopia 5.58.',
-      'android.hg.t': 'Hosts Go',
-      'android.hg.1': 'Install <b>Hosts Go</b> from the Play Store:',
-      'android.hg.2': 'Open Hosts Go &rarr; <b>Hosts Editor</b> &rarr; enable it &rarr; <b>Download Hosts File</b>.',
-      'android.hg.3': 'Paste the hosts address above (the <b>Copy</b> button), then <b>Apply</b>.',
-      'android.hg.4': 'Tap <b>START</b>, then open Growtopia 5.58.',
-      'android.vh.t': 'Virtual Host',
-      'android.vh.1': 'Install <b>Virtual Hosts</b> (the APK on its official GitHub page):',
-      'android.vh.2': 'Download our hosts file:',
-      'android.vh.3': 'Open Virtual Hosts &rarr; <b>SELECT HOSTS FILE</b> &rarr; pick the hosts file from Downloads.',
-      'android.vh.4': 'Switch it on, then open Growtopia 5.58.',
-      'android.dns': 'Still can\'t get in? Turn off <b>Private DNS</b>: <b>Settings &rarr; Connections &rarr; Private DNS &rarr; Off</b>.',
-      'android.leave': 'Want to play the official Growtopia again? Turn the hosts app off (DISCONNECT / STOP) and update Growtopia from the Play Store.',
-      'ios.safari': 'Open this page in <b>Safari</b>. Other browsers cannot install profiles.',
-      'ios.1': 'Download the server profile, then tap <b>Allow</b>:',
-      'ios.2': 'Open <b>Settings &rarr; General &rarr; VPN &amp; Device Management</b> &rarr; the profile &rarr; <b>Install</b>.',
-      'ios.3': 'Still in <b>VPN &amp; Device Management</b>, open <b>DNS</b> and make sure the server DNS is selected.',
-      'ios.4': 'Open <b>Settings &rarr; General &rarr; About &rarr; Certificate Trust Settings</b>, and turn on the server certificate.',
-      'ios.5': 'Close Growtopia completely (swipe it away in the app switcher), open it again, log in as usual, and you are on our server. No extra app needed.',
-      'ios.surge': 'Used Surge before? Turn Surge off and remove the old profile first, then install this new one.',
-      'ios.rgt.t': 'How to go back to the official Growtopia (RGT)',
-      'ios.rgt.1': 'Open <b>Settings &rarr; General &rarr; VPN &amp; Device Management &rarr; DNS</b>.',
-      'ios.rgt.2': 'Choose <b>Automatic</b> instead of our server DNS.',
-      'ios.rgt.3': 'Close Growtopia completely and open it again. Now you are on the official Growtopia.',
-      'mac.title': 'How to join on Mac',
-      'mac.1': 'Install the official Growtopia for Mac from <a href="https://growtopiagame.com" target="_blank" rel="noopener">growtopiagame.com</a> if you don\'t have it yet.',
-      'mac.2': 'Open <b>Terminal</b>: press <b>Cmd + Space</b>, type <b>Terminal</b> and press Enter.',
-      'mac.3': 'Copy this command, paste it into Terminal and press Enter:',
-      'mac.4': 'Type your <b>Mac password</b> and press Enter. The letters stay hidden while you type. If a window asks for permission, enter your password again and choose <b>Update Settings</b> / <b>Allow</b>.',
-      'mac.5': 'Wait until it shows <b>Berhasil!</b> (Done!), close Growtopia if it is open, then start it again and click <b>Play Online</b>.',
-      'mac.note': 'The Mac method is still new. If you cannot get in, open a ticket on Discord.',
-      'mac.leave': 'Want to play the official Growtopia again? Run this in Terminal:',
+      'win.cert.1': '<b>Download the Certificate</b> — Download the GTPS Hosting root certificate using the button above.',
+      'win.cert.2': '<b>Install Certificate</b> — Double-click the downloaded certificate &rarr; <b>Install Certificate</b> &rarr; select <b>Local Machine</b>.',
+      'win.cert.3': '<b>Choose Trusted Root Store</b> — Select <b>"Place all certificates in the following store"</b> &rarr; <b>Browse</b> &rarr; <b>Trusted Root Certification Authorities</b> &rarr; <b>Finish</b>.',
+      'win.cert.4': '<b>Continue Setup</b> — Continue with the Windows hosts file setup below.',
+      'win.hosts.badge': 'Windows Hosts File Setup',
+      'win.hosts.1': '<b>Run Notepad as Administrator</b> — Right-click Notepad and choose <b>"Run as Administrator"</b>.',
+      'win.hosts.2': '<b>Open hosts file</b> — Go to <b>File &rarr; Open</b> and navigate to:',
+      'win.hosts.3': '<b>Add entries</b> — Click <b>Copy Hosts</b>, paste the two lines at the bottom of the file, then Save (<b>Ctrl + S</b>):',
+      'win.hosts.4': '<b>Launch Growtopia</b> — Open Growtopia and click <b>Play</b>.',
+
+      /* ANDROID */
+      'android.title': 'How to join on Android',
+      'android.apk.badge': 'Direct-Play App',
+      'android.apk.t': 'Aplikasi LiaPS (APK)',
+      'android.apk.d': 'Download and install Aplikasi LiaPS directly on your Android device to connect.',
+      'android.apk.btn': 'Aplikasi LiaPS',
+      'android.pt.badge': 'PowerTunnel Tutorial',
+      'android.pt.btn': 'Download PowerTunnel',
+      'android.pt.1': '<b>Install PowerTunnel</b> — Download from official releases and install the APK on your device.',
+      'android.pt.2': '<b>Configure Host Settings</b> — Open PowerTunnel &rarr; <b>☰</b> &rarr; <b>Host Settings</b> &rarr; <b>Host list URL</b>. Click <b>Copy URL</b> and paste it into PowerTunnel:',
+      'android.pt.3': '<b>Start</b> — Set <b>Update period</b> to <b>On start</b>, then press <b>Start</b>.',
+      'android.pt.4': '<b>Launch Growtopia</b> — Open Growtopia and click <b>Play</b>.',
+
+      /* iOS */
+      'ios.title': 'How to join on iOS',
+      'ios.prof.badge': 'Option 1 · No App Needed',
+      'ios.prof.t': 'iOS Profile (no app)',
+      'ios.prof.btn': 'Download Profile',
+      'ios.prof.1': '<b>Download the profile</b> — Open this page in <b>Safari</b> (not Chrome), tap <b>Download Profile</b>, then tap <b>Allow</b>.',
+      'ios.prof.2': '<b>Install the profile</b> — Open <b>Settings</b>, tap <b>Profile Downloaded</b> at the top, then tap <b>Install</b> and enter your passcode.',
+      'ios.prof.3': '<b>Trust the certificate</b> — Go to <b>Settings &rarr; General &rarr; About &rarr; Certificate Trust Settings</b> and turn on <b>GTPS Hosting CA</b>.',
+      'ios.prof.4': '<b>Check the DNS setting</b> — Go to <b>Settings &rarr; General &rarr; VPN &amp; Device Management &rarr; DNS</b> and make sure <b>GTPS DNS</b> is selected.',
+      'ios.prof.5': '<b>Launch Growtopia</b> — Turn off Surge or any other VPN app, open Growtopia and click <b>Play</b>.',
+
+      'ios.surge.badge': 'Option 2 · Using Surge 6',
+      'ios.surge.t': 'Surge 6 Tutorial',
+      'ios.cert.1': '<b>Download the Certificate</b> — Open the certificate link in <b>Safari</b>. iOS should show that a profile has been downloaded.',
+      'ios.cert.2': '<b>Install the Profile</b> — Open <b>Settings &rarr; General &rarr; VPN &amp; Device Management</b> &rarr; select the downloaded <b>GTPS Hosting CA</b> profile &rarr; <b>Install</b>.',
+      'ios.cert.3': '<b>Enable Full Trust</b> — Open <b>Settings &rarr; General &rarr; About &rarr; Certificate Trust Settings</b>. Enable <b>"Full Trust"</b> for <b>GTPS Hosting CA</b>. Installing the profile alone is not enough.',
+      'ios.cert.4': '<b>Continue Setup</b> — Once Full Trust is enabled, continue with the Surge setup below.',
+      'ios.surge.step2': 'Second Step · Surge 6 Setup',
+      'ios.surge.1': '<b>Install Surge 6</b> — Download Surge from the App Store. It needs iOS 17 or newer.',
+      'ios.surge.2': '<b>Import the profile</b> — Tap <b>Open in Surge</b> and let Surge install the profile. Or in Surge go to <b>Profile &rarr; Download Profile from URL</b> and paste the copied URL:',
+      'ios.surge.open': 'Open in Surge',
+      'ios.surge.3': '<b>Start Surge</b> — Turn Surge on and tap <b>Allow</b> when iOS asks to add the VPN configuration.',
+      'ios.surge.4': '<b>Launch Growtopia</b> — Open Growtopia and click <b>Play</b>.',
+
+      /* MAC */
+      'mac.title': 'How to join on macOS',
+      'mac.cert.1': '<b>Download the Certificate</b> — Download the GTPS Hosting root certificate using the button above.',
+      'mac.cert.2': '<b>Add it to Keychain</b> — Open the certificate with <b>Keychain Access</b> and add it to the <b>System</b> keychain.',
+      'mac.cert.3': '<b>Enable Trust</b> — Open the <b>GTPS Hosting CA</b> certificate &rarr; expand <b>Trust</b> &rarr; set <b>"When using this certificate"</b> to <b>Always Trust</b>.',
+      'mac.cert.4': '<b>Continue Setup</b> — Continue with the hosts setup below.',
+      'mac.hosts.badge': 'macOS Hosts File Setup',
+      'mac.hosts.1': '<b>Open Terminal</b> — Open Terminal via Spotlight &rarr; type <b>"Terminal"</b> and press Enter.',
+      'mac.hosts.2': '<b>Edit hosts file</b> — Run the following command:',
+      'mac.hosts.3': '<b>Add entries</b> — Click <b>Copy Hosts</b>, paste the two lines at the bottom of the file, then save with <b>Ctrl + X</b> then <b>Y</b>:',
+      'mac.hosts.4': '<b>Launch Growtopia</b> — Open Growtopia and click <b>Play</b>.',
+
+      /* FEATURES & COMMUNITY */
       'feat.eyebrow': 'Features',
       'feat.title': 'Only on this server',
       'feat.lead': 'Our own items and events, made to make farming and playing together more fun.',
@@ -248,6 +260,10 @@
       'comm.eyebrow': 'Community',
       'comm.title': 'Play together, hear it first',
       'comm.lead': 'Events, giveaways, staff help and update announcements are on our Discord and WhatsApp group.',
+      'comm.discord.d': 'Support tickets, update announcements, giveaways, and event channels. 24/7 fast-response staff.',
+      'comm.wa.d': 'Quick announcements, event info, and the latest updates for all players.',
+      'comm.channel.d': 'Official broadcast channel: maintenance info, weekly events, and server updates.',
+      'comm.tiktok.d': 'Gameplay videos, exclusive item showcases, and weekly mini giveaways.',
       'discord': 'Join our Discord',
       'whatsapp': 'Join our WhatsApp group',
       'wachannel': 'Follow our WhatsApp channel',
@@ -354,7 +370,7 @@
   bindConfig();
 
   /* ------------------------------------------------------------
-     Toast
+     Toast & Copy
      ------------------------------------------------------------ */
   var toastEl = $('#toast');
   var toastTimer = null;
@@ -399,7 +415,7 @@
       if (ok) {
         var old = btn.innerHTML;
         btn.classList.add('done');
-        btn.innerHTML = (TEXT[lang].copied);
+        btn.textContent = TEXT[lang].copied;
         showToast(btn.dataset.toastKey ? TEXT[lang][btn.dataset.toastKey] : TEXT[lang].copied);
         setTimeout(function () { btn.classList.remove('done'); btn.innerHTML = old; }, 1400);
       } else {
@@ -409,22 +425,84 @@
   });
 
   /* ------------------------------------------------------------
-     Tabs (panduan per perangkat)
+     Buka / Tutup & Tabs (panduan per perangkat)
      ------------------------------------------------------------ */
   var tabs = $$('[role="tab"]');
+  var guideSection = $('#panduan');
+  var desktopNav = $('#desktop-nav');
+  var navBackBtn = $('#nav-back');
+  var menuBtn = $('#menu-btn');
+  var mnav = $('#mnav');
+  var brandLink = $('#brand-link');
+
+  function setGuideNavMode(isOpen) {
+    document.body.classList.toggle('guide-open', isOpen);
+    if (desktopNav) desktopNav.hidden = isOpen;
+    if (navBackBtn) navBackBtn.hidden = !isOpen;
+    if (menuBtn) menuBtn.hidden = isOpen;
+    if (isOpen && mnav && mnav.classList.contains('open')) {
+      mnav.classList.remove('open');
+      if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+    }
+  }
 
   function showTab(id) {
-    tabs.forEach(function (t) {
-      var on = t.getAttribute('aria-controls') === id;
+    tabs.forEach(function (t, idx) {
+      var ctrl = t.getAttribute('aria-controls');
+      var on = !!id && ctrl === id;
       t.setAttribute('aria-selected', on ? 'true' : 'false');
-      t.tabIndex = on ? 0 : -1;
-      var panel = document.getElementById(t.getAttribute('aria-controls'));
+      t.tabIndex = (on || (!id && idx === 0)) ? 0 : -1;
+      var panel = document.getElementById(ctrl);
       if (panel) panel.hidden = !on;
     });
   }
 
+  function openGuide() {
+    if (!guideSection) return;
+    showTab(null);
+    guideSection.hidden = false;
+    setGuideNavMode(true);
+    requestAnimationFrame(function () {
+      guideSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+
+  function closeGuideToDashboard() {
+    if (!guideSection) return;
+    showTab(null);
+    guideSection.hidden = true;
+    setGuideNavMode(false);
+    $$('.nav a').forEach(function (a) {
+      a.classList.remove('cur');
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  $$('[data-open-guide]').forEach(function (trigger) {
+    trigger.addEventListener('click', function (e) {
+      e.preventDefault();
+      openGuide();
+    });
+  });
+
+  if (navBackBtn) {
+    navBackBtn.addEventListener('click', closeGuideToDashboard);
+  }
+
+  if (brandLink) {
+    brandLink.addEventListener('click', function (e) {
+      if (document.body.classList.contains('guide-open')) {
+        e.preventDefault();
+        closeGuideToDashboard();
+      }
+    });
+  }
+
   tabs.forEach(function (t) {
-    t.addEventListener('click', function () { showTab(t.getAttribute('aria-controls')); });
+    t.addEventListener('click', function () {
+      var isSelected = t.getAttribute('aria-selected') === 'true';
+      showTab(isSelected ? null : t.getAttribute('aria-controls'));
+    });
     t.addEventListener('keydown', function (e) {
       if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
       var i = tabs.indexOf(t);
@@ -434,21 +512,10 @@
     });
   });
 
-  var ua = navigator.userAgent;
-  var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  var isMac = /Macintosh|Mac OS X/.test(ua) && !isIOS;
-  if (/Android/i.test(ua)) showTab('tut-android');
-  else if (isIOS) showTab('tut-ios');
-  else if (isMac) showTab('tut-mac');
-  else showTab('tut-windows');
+  showTab(null);
 
-  if (location.hash === '#bantuan') {
-    showTab('tut-windows');
-    var help = $('#bantuan');
-    if (help) {
-      help.open = true;
-      requestAnimationFrame(function () { help.scrollIntoView({ block: 'start' }); });
-    }
+  if (location.hash === '#panduan') {
+    openGuide();
   }
 
   /* ------------------------------------------------------------
@@ -533,8 +600,69 @@
   }
 
   /* ------------------------------------------------------------
-     Reveal on scroll + count-up
+     Render fitur & item dari config
      ------------------------------------------------------------ */
+  (function render() {
+    var featWrap = $('#features');
+    if (featWrap && Array.isArray(SITE.features)) {
+      featWrap.innerHTML = SITE.features.map(function (f) {
+        var btn = f.link
+          ? '<p style="margin-top:14px"><a class="dl alt" href="' + f.link + '" target="_blank" rel="noopener" data-f-link="' + f.id + '"></a></p>'
+          : '';
+        return '<article class="card feat tilt reveal">' +
+          (f.exclusive ? '<span class="badge" data-i18n="badge.exclusive"></span>' : '') +
+          '<div class="ico" aria-hidden="true">' + (f.icon || '★') + '</div>' +
+          '<h3 data-f-title="' + f.id + '"></h3>' +
+          '<p data-f-desc="' + f.id + '"></p>' +
+          btn +
+          '</article>';
+      }).join('');
+
+      var fill = function () {
+        SITE.features.forEach(function (f) {
+          var t = document.querySelector('[data-f-title="' + f.id + '"]');
+          var d = document.querySelector('[data-f-desc="' + f.id + '"]');
+          var l = document.querySelector('[data-f-link="' + f.id + '"]');
+          if (t) t.textContent = (lang === 'en' ? (f.titleEn || f.title) : f.title);
+          if (d) d.textContent = (lang === 'en' ? (f.descEn || f.desc) : f.desc);
+          if (l) l.textContent = (lang === 'en' ? (f.linkTextEn || f.linkText || 'Open') : (f.linkText || 'Buka'));
+        });
+        $$('[data-i18n]', featWrap).forEach(function (el) {
+          var v = TEXT[lang][el.dataset.i18n];
+          if (v !== undefined) el.innerHTML = v;
+        });
+      };
+      fill();
+      refreshers.push(fill);
+    }
+
+    var itemWrap = $('#item-list');
+    if (itemWrap && Array.isArray(SITE.shopItems)) {
+      itemWrap.innerHTML = SITE.shopItems.map(function (it, i) {
+        return '<article class="card item tilt reveal">' +
+          '<div class="ico" aria-hidden="true">' + (it.icon || '★') + '</div>' +
+          '<div><h3>' + it.name + '</h3><p data-i-desc="' + i + '">' + it.desc + '</p></div>' +
+          '</article>';
+      }).join('');
+
+      var fillItems = function () {
+        SITE.shopItems.forEach(function (it, i) {
+          var p = document.querySelector('[data-i-desc="' + i + '"]');
+          if (p) p.textContent = (lang === 'en' ? (it.descEn || it.desc) : it.desc);
+        });
+      };
+      fillItems();
+      refreshers.push(fillItems);
+    }
+  })();
+
+  /* ------------------------------------------------------------
+     Reveal on scroll untuk tiap block & kartu + count-up
+     ------------------------------------------------------------ */
+  $$('section.block, .info .card').forEach(function (el) {
+    el.classList.add('reveal');
+  });
+
   var revealEls = $$('.reveal');
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
@@ -544,7 +672,7 @@
         $$('[data-count]', entry.target).forEach(countUp);
         io.unobserve(entry.target);
       });
-    }, { threshold: 0.15, rootMargin: '0px 0px -40px' });
+    }, { threshold: 0.12, rootMargin: '0px 0px -30px' });
     revealEls.forEach(function (el) { io.observe(el); });
   } else {
     revealEls.forEach(function (el) {
@@ -575,13 +703,14 @@
   })();
 
   /* ------------------------------------------------------------
-     Starfield
+     Starfield + Shooting Stars (animasi background)
      ------------------------------------------------------------ */
   (function starfield() {
     var canvas = $('#stars');
     if (!canvas) return;
     var ctx = canvas.getContext('2d');
     var stars = [];
+    var comets = [];
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     var w = 0, h = 0, visible = true, running = false;
 
@@ -595,18 +724,32 @@
     }
 
     function build(w, h) {
-      var count = Math.min(160, Math.floor((w * h) / 9000));
+      var count = Math.min(180, Math.floor((w * h) / 8000));
+      var palette = ['242, 120, 209', '56, 189, 248', '250, 204, 21', '253, 239, 249'];
       stars = [];
       for (var i = 0; i < count; i++) {
         stars.push({
           x: Math.random() * w,
           y: Math.random() * h,
-          r: Math.random() * 1.3 + 0.3,
-          a: Math.random(),
-          s: Math.random() * 0.0006 + 0.0002,
-          v: (Math.random() - 0.5) * 0.12
+          r: Math.random() * 1.4 + 0.35,
+          a: Math.random() * Math.PI * 2,
+          s: Math.random() * 0.018 + 0.006,
+          vx: (Math.random() - 0.5) * 0.16,
+          vy: (Math.random() - 0.5) * 0.08,
+          c: palette[i % palette.length]
         });
       }
+    }
+
+    function spawnComet() {
+      if (comets.length >= 2 || Math.random() > 0.012) return;
+      comets.push({
+        x: Math.random() * w * 0.85,
+        y: Math.random() * h * 0.35,
+        vx: 5.5 + Math.random() * 3.5,
+        vy: 2.2 + Math.random() * 1.8,
+        life: 1
+      });
     }
 
     function draw() {
@@ -614,15 +757,41 @@
       for (var i = 0; i < stars.length; i++) {
         var st = stars[i];
         st.a += st.s;
-        var alpha = 0.25 + Math.abs(Math.sin(st.a)) * 0.6;
+        var alpha = 0.22 + Math.abs(Math.sin(st.a)) * 0.68;
         ctx.beginPath();
         ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(242, 120, 209, ' + alpha.toFixed(3) + ')';
+        ctx.fillStyle = 'rgba(' + st.c + ', ' + alpha.toFixed(3) + ')';
         ctx.fill();
-        st.x += st.v;
+        st.x += st.vx;
+        st.y += st.vy;
         if (st.x < -2) st.x = w + 2;
         if (st.x > w + 2) st.x = -2;
+        if (st.y < -2) st.y = h + 2;
+        if (st.y > h + 2) st.y = -2;
       }
+
+      spawnComet();
+      for (var j = comets.length - 1; j >= 0; j--) {
+        var cm = comets[j];
+        var grad = ctx.createLinearGradient(cm.x, cm.y, cm.x - cm.vx * 12, cm.y - cm.vy * 12);
+        grad.addColorStop(0, 'rgba(253, 239, 249, ' + (cm.life * 0.85).toFixed(2) + ')');
+        grad.addColorStop(0.4, 'rgba(236, 56, 188, ' + (cm.life * 0.45).toFixed(2) + ')');
+        grad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(cm.x, cm.y);
+        ctx.lineTo(cm.x - cm.vx * 12, cm.y - cm.vy * 12);
+        ctx.stroke();
+
+        cm.x += cm.vx;
+        cm.y += cm.vy;
+        cm.life -= 0.018;
+        if (cm.life <= 0 || cm.x > w + 100 || cm.y > h + 100) {
+          comets.splice(j, 1);
+        }
+      }
+
       if (visible) { requestAnimationFrame(draw); } else { running = false; }
     }
 
@@ -644,32 +813,52 @@
   })();
 
   /* ------------------------------------------------------------
-     Cursor ring + cahaya kuning yang menyebar
+     Cursor ring + cahaya (sinkron penuh 1:1 tanpa delay)
      ------------------------------------------------------------ */
   (function pointer() {
     var fine = window.matchMedia('(pointer: fine)').matches;
     var cursor = $('#cursor'), dot = $('#cursorDot'), spot = $('#spot');
     if (!spot && !cursor) return;
-    var tx = 0, ty = 0, cx = 0, cy = 0, sx = 0, sy = 0;
+    var tx = -999, ty = -999, cx = -999, cy = -999;
     var primed = false, running = false, idle = 0;
 
     function loop() {
-      cx += (tx - cx) * 0.16;
-      cy += (ty - cy) * 0.16;
-      sx += (tx - sx) * 0.06;
-      sy += (ty - sy) * 0.06;
-      if (cursor) cursor.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0)';
-      if (spot) spot.style.transform = 'translate3d(' + sx + 'px,' + sy + 'px,0)';
-      if (running) requestAnimationFrame(loop);
+      cx += (tx - cx) * 0.45;
+      cy += (ty - cy) * 0.45;
+
+      if (Math.abs(tx - cx) < 0.05) cx = tx;
+      if (Math.abs(ty - cy) < 0.05) cy = ty;
+
+      if (cursor) cursor.style.transform = 'translate3d(' + cx.toFixed(2) + 'px,' + cy.toFixed(2) + 'px,0)';
+
+      if (running && (cx !== tx || cy !== ty)) {
+        requestAnimationFrame(loop);
+      } else {
+        running = false;
+      }
     }
 
     function aim(x, y) {
       tx = x; ty = y;
-      if (!primed) { primed = true; cx = sx = x; cy = sy = y; }
-      if (dot) { dot.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)'; dot.classList.add('on'); }
+      var pos = 'translate3d(' + x + 'px,' + y + 'px,0)';
+      if (!primed) {
+        primed = true;
+        cx = x;
+        cy = y;
+        if (cursor) cursor.style.transform = pos;
+      }
+      if (spot) { spot.style.transform = pos; spot.classList.add('on'); }
+      if (dot) { dot.style.transform = pos; dot.classList.add('on'); }
       if (cursor) cursor.classList.add('on');
-      if (spot) spot.classList.add('on');
       if (!running) { running = true; requestAnimationFrame(loop); }
+    }
+
+    function hideAll() {
+      primed = false;
+      running = false;
+      if (dot) dot.classList.remove('on');
+      if (cursor) cursor.classList.remove('on');
+      if (spot) spot.classList.remove('on');
     }
 
     function ripple(x, y) {
@@ -684,21 +873,24 @@
 
     function rest() {
       clearTimeout(idle);
-      idle = setTimeout(function () {
-        if (spot) spot.classList.remove('on');
-        running = false;
-      }, 900);
+      idle = setTimeout(hideAll, 800);
     }
 
     if (fine) {
       document.addEventListener('mousemove', function (e) {
         clearTimeout(idle);
         aim(e.clientX, e.clientY);
+      }, { passive: true });
+      document.addEventListener('mouseleave', hideAll);
+      window.addEventListener('blur', hideAll);
+      document.addEventListener('mousedown', function (e) {
+        aim(e.clientX, e.clientY);
+        ripple(e.clientX, e.clientY);
       });
-      document.addEventListener('mousedown', function (e) { ripple(e.clientX, e.clientY); });
       document.addEventListener('mouseover', function (e) {
-        var hot = e.target.closest('a, button, .card, summary, .tab');
-        if (cursor) cursor.classList.toggle('hot', !!hot);
+        var hot = !!e.target.closest('a, button, .card, summary, .tab');
+        if (cursor) cursor.classList.toggle('hot', hot);
+        if (spot) spot.classList.toggle('hot', hot);
       });
       return;
     }
@@ -711,7 +903,7 @@
     }, { passive: true });
     document.addEventListener('touchmove', function (e) {
       var t = e.changedTouches[0];
-      tx = t.clientX; ty = t.clientY;
+      aim(t.clientX, t.clientY);
     }, { passive: true });
     document.addEventListener('touchend', rest, { passive: true });
     document.addEventListener('touchcancel', rest, { passive: true });
@@ -741,8 +933,6 @@
   /* ------------------------------------------------------------
      Mobile menu
      ------------------------------------------------------------ */
-  var menuBtn = $('#menu-btn');
-  var mnav = $('#mnav');
   if (menuBtn && mnav) {
     menuBtn.addEventListener('click', function () {
       var open = mnav.classList.toggle('open');
@@ -798,7 +988,7 @@
 
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
+        if (!entry.isIntersecting || entry.target.hidden || document.body.classList.contains('guide-open')) return;
         links.forEach(function (a) {
           a.classList.toggle('cur', a.getAttribute('href') === '#' + entry.target.id);
         });
@@ -806,79 +996,4 @@
     }, { rootMargin: '-45% 0px -50% 0px' });
     sections.forEach(function (s) { io.observe(s); });
   })();
-
-  /* ------------------------------------------------------------
-     Render fitur & item dari config
-     ------------------------------------------------------------ */
-  (function render() {
-    var featWrap = $('#features');
-    if (featWrap && Array.isArray(SITE.features)) {
-      featWrap.innerHTML = SITE.features.map(function (f) {
-        return '<article class="card feat tilt reveal">' +
-          (f.exclusive ? '<span class="badge" data-i18n="badge.exclusive"></span>' : '') +
-          '<div class="ico" aria-hidden="true">' + (f.icon || '★') + '</div>' +
-          '<h3 data-f-title="' + f.id + '"></h3>' +
-          '<p data-f-desc="' + f.id + '"></p>' +
-          '</article>';
-      }).join('');
-
-      var fill = function () {
-        SITE.features.forEach(function (f) {
-          var t = document.querySelector('[data-f-title="' + f.id + '"]');
-          var d = document.querySelector('[data-f-desc="' + f.id + '"]');
-          if (t) t.textContent = (lang === 'en' ? (f.titleEn || f.title) : f.title);
-          if (d) d.textContent = (lang === 'en' ? (f.descEn || f.desc) : f.desc);
-        });
-        $$('[data-i18n]', featWrap).forEach(function (el) {
-          var v = TEXT[lang][el.dataset.i18n];
-          if (v !== undefined) el.innerHTML = v;
-        });
-      };
-      fill();
-      refreshers.push(fill);
-    }
-
-
-    var itemWrap = $('#item-list');
-    if (itemWrap && Array.isArray(SITE.shopItems)) {
-      itemWrap.innerHTML = SITE.shopItems.map(function (it, i) {
-        return '<article class="card item tilt reveal">' +
-          '<div class="ico" aria-hidden="true">' + (it.icon || '★') + '</div>' +
-          '<div><h3>' + it.name + '</h3><p data-i-desc="' + i + '">' + it.desc + '</p></div>' +
-          '</article>';
-      }).join('');
-
-      var fillItems = function () {
-        SITE.shopItems.forEach(function (it, i) {
-          var p = document.querySelector('[data-i-desc="' + i + '"]');
-          if (p) p.textContent = (lang === 'en' ? (it.descEn || it.desc) : it.desc);
-        });
-      };
-      fillItems();
-      refreshers.push(fillItems);
-
-      var io2 = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (!e.isIntersecting) return;
-          e.target.classList.add('in');
-          io2.unobserve(e.target);
-        });
-      }, { threshold: 0.12 }) : null;
-      if (io2) $$('.reveal', itemWrap).forEach(function (el) { io2.observe(el); });
-      else $$('.reveal', itemWrap).forEach(function (el) { el.classList.add('in'); });
-    }
-  })();
-
-  /* ------------------------------------------------------------
-     Tombol CTA utama -> scroll ke panduan / buka Discord
-     ------------------------------------------------------------ */
-  var cta = $('#cta-play');
-  if (cta) {
-    cta.addEventListener('click', function (e) {
-      e.preventDefault();
-      var panel = document.querySelector('#panduan .panel:not([hidden])');
-      var anchor = panel || document.getElementById('panduan');
-      if (anchor) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-  }
 })();

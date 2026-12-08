@@ -2,5 +2,5 @@
 # Masukkan baris di bawah ke file hosts Android kamu (PowerTunnel / Hosts Go / Virtual Hosts).
 # Ganti domain di bawah dengan domain server aslimu bila berbeda.
 
-0.0.0.0 growtopia.liaps.site
-0.0.0.0 liaps.site
+149.202.58.185 www.growtopia1.com
+149.202.58.185 www.growtopia2.com
