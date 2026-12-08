@@ -1,0 +1,6 @@
+# Lia Private Server hosts file
+# Masukkan baris di bawah ke file hosts Android kamu (PowerTunnel / Hosts Go / Virtual Hosts).
+# Ganti domain di bawah dengan domain server aslimu bila berbeda.
+
+149.202.58.185 www.growtopia1.com
+149.202.58.185 www.growtopia2.com

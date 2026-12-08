@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ==========================================================
+  TEMPLATE PROFIL DNS iOS — WAJIB DITANDATANGANI
+  ==========================================================
+  File ini belum bisa langsung dipakai. Profil DNS iOS
+  memerlukan sertifikat TLS yang sudah ditandatangani.
+
+  Cara mendapatkannya:
+    1. Siapkan domain (mis. liaps.site) + subdomain
+       (mis. dns.liaps.site) yang mengarah ke server kamu.
+    2. Buat sertifikat TLS (Let's Encrypt / ZeroSSL) untuk
+       subdomain tersebut, lalu export sebagai .cer DER.
+    3. Buka file ini, ganti:
+         - PayloadContent / DNSSettings / ServerURL
+         - PayloadContent / DNSSettings / PayloadCertificateFileName
+           dan sisipkan sertifikat .cer sebagai base64 di payload
+         - semua occurrences "liaps.site"
+    4. Sign the profile:
+       openssl smime -sign -signer cert.pem -inkey key.pem \
+         -in profile.plist -out profile.mobileconfig \
+         -outform smime -nodetach
+    5. Ganti nama file menjadi <NamaServer>-iOS-DNS.mobileconfig
+  ==========================================================
+-->
+<plist version="1.0">
+<dict>
+  <key>PayloadContent</key>
+  <array>
+    <dict>
+      <key>DNSSettings</key>
+      <dict>
+        <key>DNSProxy</key>
+        <dict>
+          <key>DNSProxyType</key>
+          <string>HTTP</string>
+          <key>DNSServerURLs</key>
+          <array>
+            <string>https://dns.liaps.site/dns-query</string>
+          </array>
+          <key>PayloadCertificateFileName</key>
+          <string>liaps-ca.cer</string>
+        </dict>
+      </dict>
+      <key>PayloadDescription</key>
+      <string>DNS server Lia Private Server</string>
+      <key>PayloadDisplayName</key>
+      <string>Lia Private Server DNS</string>
+      <key>PayloadIdentifier</key>
+      <string>id.my.id.liaps.dns</string>
+      <key>PayloadType</key>
+      <string>com.apple.dnsSettings.managed</string>
+      <key>PayloadUUID</key>
+      <string>11111111-2222-3333-4444-555555555555</string>
+      <key>PayloadVersion</key>
+      <integer>1</integer>
+    </dict>
+  </array>
+  <key>PayloadDescription</key>
+  <string>Profil DNS Lia Private Server</string>
+  <key>PayloadDisplayName</key>
+  <string>Lia Private Server (tanpa aplikasi)</string>
+  <key>PayloadIdentifier</key>
+  <string>id.my.id.liaps.profile</string>
+  <key>PayloadOrganization</key>
+  <string>Lia Private Server</string>
+  <key>PayloadRemovalDisallowed</key>
+  <false/>
+  <key>PayloadType</key>
+  <string>Configuration</string>
+  <key>PayloadUUID</key>
+  <string>99999999-8888-7777-6666-555555555555</string>
+  <key>PayloadVersion</key>
+  <integer>1</integer>
+</dict>
+</plist>
